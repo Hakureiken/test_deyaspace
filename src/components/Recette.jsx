@@ -1,11 +1,15 @@
 import { useEffect, useState } from 'react';
 import { Link } from "react-router-dom";
+import { createClient } from '@supabase/supabase-js';
 import * as recettes from '../../recettes.json'
 
 export default function Recette() {
     const [allRecettes, setAllRecettes] = useState(recettes.default)
     const [filter, setFilter] = useState('')
-    console.log(allRecettes);
+    const supabaseURL = import.meta.env.VITE_SUPABASE_URL; // endpoint dans supabase
+    const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY; // clé publishable de supabase
+    console.log(supabaseURL,supabaseKey);
+
 
     useEffect(() => {
         // on met les recettes à vide
