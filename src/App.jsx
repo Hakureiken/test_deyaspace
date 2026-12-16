@@ -17,8 +17,6 @@ function App() {
           <Route path="/recettes/:id" element={<RecetteDetail />} />
         </Routes>
       </BrowserRouter>
-  
-    
   )
 }
 

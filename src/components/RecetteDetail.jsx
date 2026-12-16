@@ -1,4 +1,5 @@
 import { useParams } from "react-router-dom"
+import { supabase } from '../supabaseClient';
 import * as recettes from '../../recettes.json'
 import { useEffect, useState } from "react";
 import './recetteDetail.css'
@@ -8,15 +9,31 @@ export default function RecetteDetail() {
     const [ recetteDetail, setRecetteDetail] = useState(null)
 
     useEffect(() => {
-        recettes.default.map((recette) => {
+        // on call supabase pour récupérer la recette aevc l'id souhaité
+        getRecetteById()
+
+        // on map les recettes du fichier json pour trouver celui avec le bon id et l'afficher 
+        // recettes.default.map((recette) => {
             
-            if (recette.id == id) {         
-                console.log(recette);
+        //     if (recette.id == id) {         
+        //         console.log(recette);
                        
-                setRecetteDetail(recette)
-            }
-        })
-    })
+        //         setRecetteDetail(recette)
+        //     }
+        // })
+    }, [])
+
+    // récupère la recette voulue par id
+    async function getRecetteById() {
+        const { data, error } = await supabase.from('Recette').select('*').eq('id', id).single()
+
+        if (error) {
+            console.error(error)
+            return;
+        }
+        setRecetteDetail(data)
+        
+    }
     
     return <div>
         <h1>Recette pour : {recetteDetail?.titre}</h1>

@@ -1,16 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link } from "react-router-dom";
-import { createClient } from '@supabase/supabase-js';
+import { supabase } from '../supabaseClient';
 import * as recettes from '../../recettes.json'
 
 export default function Recette() {
-    const [allRecettes, setAllRecettes] = useState(recettes.default)
+    const [allRecettes, setAllRecettes] = useState(null)
     const [filter, setFilter] = useState('')
-    const supabaseURL = import.meta.env.VITE_SUPABASE_URL; // endpoint dans supabase
-    const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY; // clé publishable de supabase
-    console.log(supabaseURL,supabaseKey);
-
-
+    
     useEffect(() => {
         // on met les recettes à vide
         setAllRecettes('')
@@ -22,11 +18,25 @@ export default function Recette() {
             }
             
         })
-        // si pas de filtre actif (qu'il est vide) on affiche toutes les recettes
+        // si pas de filtre actif (qu'il est vide) on affiche toutes les recettes en appelant supabase
         if (!filter) {
-            setAllRecettes(recettes.default)
+            getRecettes()
         }
     }, [filter])
+
+    async function getRecettes() {
+        const { data, error } = await supabase.from('Recette').select('*')
+
+        if (error) {
+            console.error(error)
+            return;
+        }
+
+        setAllRecettes(data)
+
+        console.log(data);
+        
+    }
     
     return <>
         <h1>Hello recette</h1>
