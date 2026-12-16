@@ -1,0 +1,20 @@
+p {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+}
+
+p span {
+    width: 100%;
+}
+
+.etapes, .prerequis {
+    font-weight: 800;
+    margin-top: 20px;
+}
+
+.duree {
+    font-weight: 600;
+    margin-top: 20px;
+}

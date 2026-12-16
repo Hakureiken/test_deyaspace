@@ -12,9 +12,9 @@ export default function Recette() {
             {console.log(recette);}
             return  <Link to={`recettes/${recette.id}`} key={index}>
                        <h2>{recette.titre}</h2>
-                       <span>{recette.categorie}</span>
+                       <span>Catégorie : {recette.categorie}</span>
                        <br />
-                       <span>{recette.temps_minutes}min</span>
+                       <span>Durée de préparation : {recette.temps_minutes}min</span>
                     </Link>
         }) }
     </>
