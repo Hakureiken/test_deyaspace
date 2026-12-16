@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Link } from "react-router-dom";
 import { supabase } from '../supabaseClient';
+import RecetteCreate from './RecetteCreate.jsx'
 import * as recettes from '../../recettes.json'
 
 export default function Recette() {
     const [allRecettes, setAllRecettes] = useState(null)
     const [filter, setFilter] = useState('')
+    
     
     useEffect(() => {
         // on met les recettes à vide
@@ -24,6 +26,7 @@ export default function Recette() {
         }
     }, [filter])
 
+    // on récupère toutes les recettes dans supabase
     async function getRecettes() {
         const { data, error } = await supabase.from('Recette').select('*')
 
@@ -31,11 +34,7 @@ export default function Recette() {
             console.error(error)
             return;
         }
-
         setAllRecettes(data)
-
-        console.log(data);
-        
     }
     
     return <>
@@ -49,5 +48,7 @@ export default function Recette() {
                        <span>Durée de préparation : {recette.temps_minutes}min</span>
                     </Link>
         }) }
+        <br />
+        <RecetteCreate></RecetteCreate>
     </>
 }
