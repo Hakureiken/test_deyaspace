@@ -36,7 +36,7 @@ export default function RecetteDetail() {
     }
     
     return <div>
-        <h1>Recette pour : {recetteDetail?.titre}</h1>
+        <h1>{recetteDetail?.titre}</h1>
         <h2>Catégorie : {recetteDetail?.categorie}</h2>
         <p><span className="prerequis">Prérequis des ingrédients : </span>{ recetteDetail?.ingredients?.map((ingredient, index) => {
             return (<span key={index}>{ingredient}, </span>)
