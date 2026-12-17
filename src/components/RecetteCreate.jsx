@@ -1,39 +1,50 @@
 import { useState } from "react"
 import { supabase } from '../supabaseClient';
+import './RecetteCreate.css'
 
-export default function RecetteDetail() {
+export default function RecetteDetail({refresh}) {
     const [err, setErr] = useState('')
-    const [ingredients, setIngredient] = useState([])
+    const [ingredients, setIngredients] = useState([])
     const [etapes, setEtapes] = useState([])
     const [dataForm, setDataForm] = useState(
         {
             titre: '',
             categorie: '',
-            temps: '',
+            temps_minutes: '',
             portions: '',
             ingredients: '',
             etapes: '',
         }
     )
-
+    
     async function createRecette(event) {
         event.preventDefault()
-        console.log('houh');
+
         if (!dataForm.titre) {
-            dataForm.ingredients = ingredients
-            dataForm.etapes = etapes
-            console.log(dataForm);
             
             setErr('Erreur, le titre est vide, veuillez le remplir')
             return;
         }
-        const { data, error } = await supabase.from('Recette').upsert(JSON.stringify(dataForm))
-
+        setErr('')
+        dataForm.ingredients = ingredients
+        dataForm.etapes = etapes
+        const { data, error } = await supabase.from('Recette').upsert(dataForm)
+        
         if (error) {
             console.error(error)
             return;
         }
-
+        setDataForm({
+            titre: '',
+            categorie: '',
+            temps_minutes: '',
+            portions: '',
+            ingredients: '',
+            etapes: '',
+        })
+        setIngredients([])
+        setEtapes([])
+        refresh()
     }
 
     function handleChange(e) {
@@ -43,7 +54,7 @@ export default function RecetteDetail() {
     }
 
     function addIngredient() {
-        setIngredient((prev) => ([...prev, dataForm.ingredients]))
+        setIngredients((prev) => ([...prev, dataForm.ingredients]))
     }
 
     function addEtape() {
@@ -54,39 +65,44 @@ export default function RecetteDetail() {
     return <>
         <form onSubmit={createRecette}>
             <h2>Ajouter une recette</h2>
-            <label htmlFor="titre">titre</label>
-            <input name="titre" value={dataForm.titre} onChange={handleChange} type="text" />
-            {err ? <><br/><span style={{color: 'red'}}>{err}</span></> :''}
-            <br />
-
-            <label htmlFor="categorie">catégorie</label>
-            <input name="categorie" value={dataForm.categorie} onChange={handleChange} type="text" />
-            <br />
-
-            <label htmlFor="temps">temps</label>
-            <input name="temps" value={dataForm.temps} onChange={handleChange} type="text" />
-            <br />
-
-            <label htmlFor="portions">portions</label>
-            <input name="portions" value={dataForm.portions} onChange={handleChange} type="text" />
-            <br />
-
-            <label htmlFor="ingredients">ingrédients</label>
-            <input name="ingredients" value={dataForm.ingredients} onChange={handleChange} type="text" />
-            <span onClick={addIngredient}>ajouter ingrédient</span>
-            { 
-                ingredients && ingredients.map((ingredient, index) => {
-                    return <><br /><span key={index}>{ingredient}</span></>
-                })
-            }
-            <br />
-
-            <label htmlFor="etapes">étapes</label>
-            <input name="etapes" value={dataForm.etapes} onChange={handleChange} type="text" />
-            <span onClick={addEtape}>ajouter étape</span>
-            <br />
-
-            <button>submit</button>
+            <div className="titre">
+                <label htmlFor="titre">titre</label>
+                <input id="titre" name="titre" value={dataForm.titre} onChange={handleChange} type="text" />
+                {err ? <><br/><span style={{color: 'red'}}>{err}</span></> :''}
+            </div>
+            <div className="categorie">
+                <label htmlFor="categorie">catégorie</label>
+                <input id="categorie" name="categorie" value={dataForm.categorie} onChange={handleChange} type="text" />
+            </div>
+            <div className="temps_minutes">
+                <label htmlFor="temps_minutes">temps (en min)</label>
+                <input id="temps_minutes" name="temps_minutes" value={dataForm.temps_minutes} onChange={handleChange} type="number" />
+            </div>
+            <div className="portions">
+                <label htmlFor="portions">portions</label>
+                <input id="portions" name="portions" value={dataForm.portions} onChange={handleChange} type="number" />
+            </div>
+            <div className="ingredients">
+                <label htmlFor="ingredients">ingrédients</label>
+                <input id="ingredients" name="ingredients" value={dataForm.ingredients} onChange={handleChange} type="text" />
+                <span onClick={addIngredient}>ajouter ingrédient</span>
+                { 
+                    ingredients && ingredients.map((ingredient, index) => {
+                        return <p key={index}>{ingredient}</p>
+                    })
+                }
+            </div>
+            <div className="etape">
+                <label htmlFor="etapes">étapes</label>
+                <input id="etapes" name="etapes" value={dataForm.etapes} onChange={handleChange} type="text" />
+                <span onClick={addEtape}>ajouter étape</span>
+                { 
+                    etapes && etapes.map((etape, index) => {
+                        return <p key={index}>{etape}</p>
+                    })
+                }
+            </div>
+            <button id="submit">submit</button>
         </form>
     </>
 }

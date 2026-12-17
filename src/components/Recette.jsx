@@ -2,12 +2,12 @@ import { useEffect, useState } from 'react';
 import { Link } from "react-router-dom";
 import { supabase } from '../supabaseClient';
 import RecetteCreate from './RecetteCreate.jsx'
+import './Recette.css';
 import * as recettes from '../../recettes.json'
 
 export default function Recette() {
     const [allRecettes, setAllRecettes] = useState(null)
     const [filter, setFilter] = useState('')
-    
     
     useEffect(() => {
         // on met les recettes à vide
@@ -36,19 +36,25 @@ export default function Recette() {
         }
         setAllRecettes(data)
     }
+
+    function refreshAfterCreateRecette() {
+        getRecettes()
+    }
     
     return <>
         <h1>Hello recette</h1>
-        <input type="text" placeholder='Chercher une recette' name='search' value={filter} onChange={(e) => setFilter(e.target.value)}/>
-        { allRecettes && allRecettes?.map((recette, index) => {
-            return  <Link to={`recettes/${recette.id}`} key={index}>
-                       <h2>{recette.titre}</h2>
-                       <span>Catégorie : {recette.categorie}</span>
-                       <br />
-                       <span>Durée de préparation : {recette.temps_minutes}min</span>
-                    </Link>
-        }) }
+        <input id="search" type="text" placeholder='Chercher une recette' name='search' value={filter} onChange={(e) => setFilter(e.target.value)}/>
+        <div className='cards'>
+
+            { allRecettes && allRecettes?.map((recette, index) => {
+                return  <Link className='card' to={`recettes/${recette.id}`} key={index}>
+                            <h2>{recette.titre}</h2>
+                            <span>Catégorie : {recette.categorie}</span>
+                            <span>Durée de préparation : {recette.temps_minutes}min</span>
+                        </Link>
+            }) }
+        </div>
         <br />
-        <RecetteCreate></RecetteCreate>
+        <RecetteCreate refresh={refreshAfterCreateRecette}></RecetteCreate>
     </>
 }
