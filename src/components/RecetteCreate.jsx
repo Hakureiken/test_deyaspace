@@ -28,7 +28,7 @@ export default function RecetteDetail({refresh}) {
         setErr('')
         dataForm.ingredients = ingredients
         dataForm.etapes = etapes
-        const { data, error } = await supabase.from('Recette').upsert(dataForm)
+        const { data, error } = await supabase.from('recettes').upsert(dataForm)
         
         if (error) {
             console.error(error)

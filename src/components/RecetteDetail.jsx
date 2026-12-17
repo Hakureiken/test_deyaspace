@@ -25,7 +25,7 @@ export default function RecetteDetail() {
 
     // récupère la recette voulue par id
     async function getRecetteById() {
-        const { data, error } = await supabase.from('Recette').select('*').eq('id', id).single()
+        const { data, error } = await supabase.from('recettes').select('*').eq('id', id).single()
 
         if (error) {
             console.error(error)

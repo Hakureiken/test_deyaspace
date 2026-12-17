@@ -12,8 +12,8 @@ export default function Recette() {
     useEffect(() => {
         // on met les recettes à vide
         setAllRecettes('')
-
-        recettes.default.map(recette => {
+        // remplacer allRecettes par recettes.default pour passer en mode fichier json
+        allRecettes?.map(recette => {
             // on vérifie si un titre de recette correspond à la recherche, si c'est le cas on l'ajoute
             if (recette.titre.toLowerCase().includes(filter.toLowerCase())) {
                 setAllRecettes(prev => [...prev, recette]) // aide chatgpt, intention de faire setAllRecettes(...allRecettes, recette)
@@ -28,7 +28,7 @@ export default function Recette() {
 
     // on récupère toutes les recettes dans supabase
     async function getRecettes() {
-        const { data, error } = await supabase.from('Recette').select('*')
+        const { data, error } = await supabase.from('recettes').select('*')
 
         if (error) {
             console.error(error)
